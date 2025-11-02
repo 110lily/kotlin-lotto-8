@@ -1,5 +1,7 @@
 package lotto
 
 fun main() {
-    // TODO: 프로그램 구현
+    val purchase = Purchase()
+    val amount = purchase.getPurchaseAmount()
+    val count = purchase.calculateCount(amount)
 }
