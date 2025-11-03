@@ -4,23 +4,27 @@ fun main() {
     val purchase = Purchase()
     val amount = purchase.getPurchaseAmount()
     val count = purchase.calculateCount(amount)
-    println("$count 개를 구매했습니다.")
+    println("$count 개를 구매했습니다.\n")
 
     val lottoMachine = LottoMachine()
     val lottos = lottoMachine.generateLottos(count)
-    lottos.forEach { println(it.numbersList) }
+    lottos.forEachIndexed { index, lotto ->
+        println("로또 ${index + 1}: ${lotto.numbersList}")
+    }
 
     val winningInput = WinningNumberInput()
     val winningNumbers = winningInput.getWinningNumbers()
     val bonusNumber = winningInput.getBonusNumber(winningNumbers)
 
-    println("당첨 번호: $winningNumbers")
-    println("보너스 번호: $bonusNumber")
+    println("\n당첨 번호: $winningNumbers")
+    println("보너스 번호: $bonusNumber\n")
 
-    println("\n로또별 결과 확인:")
-    lottos.forEachIndexed { index, lotto ->
-        val matchCount = lotto.countMatch(winningNumbers)
-        val bonusMatch = lotto.hasBonus(bonusNumber)
-        println("로또 ${index + 1}: $matchCount 개 번호 일치, 보너스 포함: $bonusMatch")
+    val lottoResult = LottoResult()
+    val resultMap = lottoResult.calculate(lottos, winningNumbers, bonusNumber)
+
+    println("등수 통계:")
+    Rank.entries.filter { it != Rank.NONE }.forEach { rank ->
+        val count = resultMap.getOrDefault(rank, 0)
+        println("${rank.name}: ${count}개")
     }
 }
