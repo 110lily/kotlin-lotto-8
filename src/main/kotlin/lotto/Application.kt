@@ -16,4 +16,11 @@ fun main() {
 
     println("당첨 번호: $winningNumbers")
     println("보너스 번호: $bonusNumber")
+
+    println("\n로또별 결과 확인:")
+    lottos.forEachIndexed { index, lotto ->
+        val matchCount = lotto.countMatch(winningNumbers)
+        val bonusMatch = lotto.hasBonus(bonusNumber)
+        println("로또 ${index + 1}: $matchCount 개 번호 일치, 보너스 포함: $bonusMatch")
+    }
 }
