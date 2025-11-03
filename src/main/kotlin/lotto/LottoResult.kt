@@ -1,8 +1,6 @@
 package lotto
 
-
 class LottoResult {
-
     fun calculate(lottos: List<Lotto>, winningNumbers: List<Int>, bonusNumber: Int): Map<Rank, Int> {
         val result = mutableMapOf<Rank, Int>()
         for (lotto in lottos) {

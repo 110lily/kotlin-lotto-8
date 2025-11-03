@@ -2,7 +2,9 @@ package lotto
 
 import camp.nextstep.edu.missionutils.Console
 
-class Purchase {
+class Purchase(
+    private val readLine: () -> String = { Console.readLine() }
+) {
 
     companion object {
         private const val LOTTO_PRICE = 1000
@@ -12,13 +14,12 @@ class Purchase {
     fun getPurchaseAmount(): Int {
         while (true) {
             try {
-                println("구입금액을 입력해 주세요.")
-                val input = Console.readLine()
+                val input = readLine()
                 val amount = parseAmount(input)
                 validateAmount(amount)
                 return amount
             } catch (e: IllegalArgumentException) {
-                println(e.message)
+                println(ERROR_INVALID_AMOUNT)
             }
         }
     }

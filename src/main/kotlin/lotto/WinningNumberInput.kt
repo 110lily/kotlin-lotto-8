@@ -2,13 +2,14 @@ package lotto
 
 import camp.nextstep.edu.missionutils.Console
 
-class WinningNumberInput {
+class WinningNumberInput(
+    private val readLine: () -> String = { Console.readLine() }
+) {
 
     fun getWinningNumbers(): List<Int> {
         while (true) {
             try {
-                println("당첨 번호를 입력해 주세요.")
-                val input = Console.readLine().trim()
+                val input = readLine().trim()
                 val numbers = input.split(",").map { it.trim().toInt() }
                 require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
                 require(numbers.all { it in 1..45 }) { "[ERROR] 로또 번호는 1부터 45 사이여야 합니다." }
@@ -25,8 +26,7 @@ class WinningNumberInput {
     fun getBonusNumber(existingNumbers: List<Int>): Int {
         while (true) {
             try {
-                println("보너스 번호를 입력해 주세요.")
-                val input = Console.readLine().trim()
+                val input = readLine().trim()
                 val number = input.toInt()
                 require(number in 1..45) { "[ERROR] 보너스 번호는 1부터 45 사이여야 합니다." }
                 require(number !in existingNumbers) { "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다." }
