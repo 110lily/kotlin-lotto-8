@@ -9,4 +9,11 @@ fun main() {
     val lottoMachine = LottoMachine()
     val lottos = lottoMachine.generateLottos(count)
     lottos.forEach { println(it.numbersList) }
+
+    val winningInput = WinningNumberInput()
+    val winningNumbers = winningInput.getWinningNumbers()
+    val bonusNumber = winningInput.getBonusNumber(winningNumbers)
+
+    println("당첨 번호: $winningNumbers")
+    println("보너스 번호: $bonusNumber")
 }
